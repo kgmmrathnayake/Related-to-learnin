@@ -1,0 +1,364 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout Compass — Everything a Scout Needs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-compass"></i>
+                <div class="logo-text">
+                    <span class="logo-name">Scout Compass</span>
+                    <span class="logo-tagline">Learn • Explore • Achieve</span>
+                </div>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#notes" class="nav-link">Notes</a></li>
+                    <li><a href="#exams" class="nav-link">Exams</a></li>
+                    <li><a href="#badges" class="nav-link">Badges</a></li>
+                    <li><a href="#pdfs" class="nav-link">PDFs</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-compass"></i>
+            </div>
+            <h1 class="hero-title">Everything a Scout Needs,<br><span class="highlight">in One Place</span></h1>
+            <p class="hero-subtitle">Notes, examinations, badge resources and important Scout documents — all organized for your journey.</p>
+            <div class="hero-buttons">
+                <a href="#notes" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i> Explore Notes
+                </a>
+                <a href="#pdfs" class="btn btn-outline">
+                    <i class="fas fa-file-pdf"></i> View PDFs
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="stat-resources">0</span>
+                    <span class="stat-label">Resources</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-pdfs">0</span>
+                    <span class="stat-label">PDFs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-examiners">0</span>
+                    <span class="stat-label">Examiners</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#notes" class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search-section">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search notes, PDFs, badges, exams..." autocomplete="off">
+                <button class="search-clear" id="searchClear" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-tags">
+                <span class="search-tag" data-filter="all">All</span>
+                <span class="search-tag" data-filter="Scout Notes">Scout Notes</span>
+                <span class="search-tag" data-filter="Examinations">Examinations</span>
+                <span class="search-tag" data-filter="සමාජික">සමාජික</span>
+                <span class="search-tag" data-filter="ප්‍රධාන">ප්‍රධාන</span>
+                <span class="search-tag" data-filter="CC">CC</span>
+                <span class="search-tag" data-filter="PM">PM</span>
+                <span class="search-tag" data-filter="Senior Badge">Senior Badge</span>
+                <span class="search-tag" data-filter="Junior Badge">Junior Badge</span>
+            </div>
+            <div class="search-results-info" id="searchResultsInfo"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Scout Notes Section -->
+        <section class="section" id="notes">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2 class="section-title">Scout Notes</h2>
+                    <p class="section-desc">General Scout knowledge, laws, promises, history, and essential study materials.</p>
+                </div>
+                <div class="cards-grid" id="notes-grid"></div>
+            </div>
+        </section>
+
+        <!-- Examinations Section -->
+        <section class="section section-alt" id="exams">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h2 class="section-title">Examinations</h2>
+                    <p class="section-desc">Exam information, guidelines, important questions, and examiner contacts.</p>
+                </div>
+                <div class="cards-grid" id="exams-grid"></div>
+                
+                <!-- Examiner Numbers -->
+                <div class="examiner-section" id="examiners">
+                    <h3 class="subsection-title">
+                        <i class="fas fa-address-book"></i> Examiner Contact Numbers
+                    </h3>
+                    <div class="examiner-grid" id="examiner-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- සමාජික / සාමාජිකත්වය Section -->
+        <section class="section" id="samajika">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="section-title">සමාජික / සාමාජිකත්වය</h2>
+                    <p class="section-desc">Membership-related information, notes, and useful documents for Scouts.</p>
+                </div>
+                <div class="cards-grid" id="samajika-grid"></div>
+            </div>
+        </section>
+
+        <!-- ප්‍රධාන / Leadership Section -->
+        <section class="section section-alt" id="leadership">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h2 class="section-title">ප්‍රධාන / Leadership</h2>
+                    <p class="section-desc">Leadership-related notes, important information, and resources for Scout leaders.</p>
+                </div>
+                <div class="cards-grid" id="leadership-grid"></div>
+            </div>
+        </section>
+
+        <!-- CC Section -->
+        <section class="section" id="cc">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h2 class="section-title">CC — Chief Commissioner</h2>
+                    <p class="section-desc">CC-related notes, PDFs, and important documents for Chief Commissioner examinations.</p>
+                </div>
+                <div class="cards-grid" id="cc-grid"></div>
+            </div>
+        </section>
+
+        <!-- PM Section -->
+        <section class="section section-alt" id="pm">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h2 class="section-title">PM — President's Medal</h2>
+                    <p class="section-desc">PM-related notes, PDFs, and important documents for President's Medal examinations.</p>
+                </div>
+                <div class="cards-grid" id="pm-grid"></div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section class="section" id="badges">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h2 class="section-title">Badge Resources</h2>
+                    <p class="section-desc">Complete study materials, requirements, and notes for Senior and Junior badges.</p>
+                </div>
+                
+                <!-- Senior Badges -->
+                <div class="badge-category" id="senior-badges">
+                    <h3 class="subsection-title">
+                        <i class="fas fa-star"></i> Senior Badge
+                    </h3>
+                    <div class="cards-grid" id="senior-grid"></div>
+                </div>
+                
+                <!-- Junior Badges -->
+                <div class="badge-category" id="junior-badges">
+                    <h3 class="subsection-title">
+                        <i class="fas fa-star-half-alt"></i> Junior Badge
+                    </h3>
+                    <div class="cards-grid" id="junior-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PDF Library Section -->
+        <section class="section section-alt" id="pdfs">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h2 class="section-title">PDF Library</h2>
+                    <p class="section-desc">Browse and download all available PDF resources in one place.</p>
+                </div>
+                <div class="cards-grid" id="pdf-grid"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h2 class="about-title">About Scout Compass</h2>
+                    <p class="about-text">
+                        Scout Compass is a centralized resource platform built for Sri Lankan Scouts to easily find 
+                        useful notes, PDFs, examination resources, and badge-study materials. Whether you are 
+                        preparing for an exam, working toward a badge, or simply looking to expand your Scout 
+                        knowledge, this hub brings everything together in one organized place.
+                    </p>
+                    <p class="about-text">
+                        Our mission is to make Scout education accessible, organized, and inspiring for every 
+                        Scout on their journey from membership to leadership.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-book-reader"></i>
+                            <span>Study Notes</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-file-alt"></i>
+                            <span>PDF Resources</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Exam Prep</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-award"></i>
+                            <span>Badge Guides</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-compass"></i>
+                        <span>Scout Compass</span>
+                    </div>
+                    <p class="footer-desc">A centralized resource hub for Sri Lankan Scouts — notes, exams, badges, and more.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#notes">Notes</a></li>
+                        <li><a href="#exams">Exams</a></li>
+                        <li><a href="#badges">Badges</a></li>
+                        <li><a href="#pdfs">PDFs</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#notes">Scout Notes</a></li>
+                        <li><a href="#samajika">සමාජික</a></li>
+                        <li><a href="#leadership">ප්‍රධාන</a></li>
+                        <li><a href="#cc">CC</a></li>
+                        <li><a href="#pm">PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Made for Scouts with <i class="fas fa-heart"></i></p>
+                <p> Scout Compass. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF Viewer Modal -->
+    <div class="modal" id="pdfModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">PDF Viewer</h3>
+                <div class="modal-actions">
+                    <a href="#" class="modal-btn modal-download" id="modalDownload" target="_blank" download>
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <button class="modal-btn modal-close" id="modalClose" aria-label="Close modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfFrame" src="" frameborder="0"></iframe>
+                <div class="pdf-fallback" id="pdfFallback">
+                    <i class="fas fa-file-pdf"></i>
+                    <p>PDF preview not available in this browser.</p>
+                    <a href="#" class="btn btn-primary" id="fallbackDownload" target="_blank" download>
+                        <i class="fas fa-download"></i> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>'''
+
+with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+print("index.html created successfully!")
